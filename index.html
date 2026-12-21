@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a37">
+<title>政大夜市祭－撈金魚挑戰</title>
+<meta name="description" content="35 秒、3 張紙網，挑戰一網多魚！來政大夜市祭撈金魚，集滿 30 分解鎖模擬體驗券。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23092849'/%3E%3Cpath d='M40 31 Q56 15 59 21 Q55 32 59 45 Q49 43 40 35' fill='%23ffd376'/%3E%3Cellipse cx='26' cy='32' rx='20' ry='14' fill='%23ff6031'/%3E%3Ccircle cx='17' cy='29' r='5' fill='white'/%3E%3Ccircle cx='16' cy='29' r='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 8.3 3.7C13 13.4 12 13 12 15.1" stroke-width="2.7"/><circle cx="12" cy="20" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v4c0 5-3 8-6 8s-6-3-6-8V3ZM6 5H2c0 5 1 6 6 7m10-7h4c0 5-1 6-6 7m-4 3v4m-5 2h10m-7-2h4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="9" cy="9" r="7.3" fill="#ffedbe" stroke="#fc673c" stroke-width="2.7"/><path d="m14.5 14.5 6.7 6.7" stroke="#ffaf53" stroke-width="3.4"/><path d="m15 15 5.9 5.9" stroke="#e5552a" stroke-width="1.45"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M12 5V2M9.5 2h5M19 7l1.5-1.5M12 9v5l3 2"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6Z"/><path d="M14 5v2m0 4v2m0 4v2"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9m-3-2v12h-5v-7h-4v7H5V9"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+</svg>
+<main id="game">
+  <section id="home" aria-labelledby="gameTitle">
+    <img id="art" draggable="false" src="assets/festival.png" alt="">
+    <div class="shade"></div>
+    <canvas id="lights" aria-hidden="true"></canvas>
+    <div class="menu">
+      <h1 id="gameTitle" aria-label="政大夜市祭－撈金魚挑戰">
+        <span class="festival" aria-hidden="true"><i></i>政大夜市祭<i></i></span>
+        <span class="kanji" aria-hidden="true"><b>撈</b><b>金</b><b>魚</b><em>挑戰</em></span>
+      </h1>
+      <p class="rulesline">35 秒<span></span>3 張紙網<span></span><b id="challenge">挑戰 30 分</b></p>
+      <button class="action start" id="start"><svg class="icon"><use href="#i-play"/></svg>開始撈魚</button>
+      <p class="record"><svg class="icon"><use href="#i-trophy"/></svg>最高紀錄 <strong id="record">0</strong> 分</p>
+    </div>
+  </section>
+  <section id="play" aria-label="撈金魚遊戲" hidden>
+    <div class="hud">
+      <div class="counter"><span class="label">得分</span><strong id="points">0</strong></div>
+      <div class="durability">
+        <div class="netline"><div id="nets" role="img" aria-label="剩餘 3 張紙網"><svg class="icon"><use href="#i-net"/></svg><svg class="icon"><use href="#i-net"/></svg><svg class="icon"><use href="#i-net"/></svg></div>
+        <span>紙網耐久度</span><strong id="percent">100%</strong></div>
+        <div class="health" role="meter" aria-label="紙網耐久度" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><i id="hp"></i></div>
+      </div>
+      <div class="timer"><svg class="icon"><use href="#i-clock"/></svg><strong id="time">35</strong><span class="label">秒</span></div>
+    </div>
+    <div class="frame">
+      <div id="pool">
+        <canvas id="water" tabindex="0" role="application" aria-label="魚池。按住下網，瞄準後放開。可用方向鍵移動、空白鍵下網、Esc 暫停。"></canvas>
+        <div class="banner" id="banner" role="status" hidden></div>
+        <div class="count" id="count" hidden></div>
+      </div>
+    </div>
+    <div class="foot">
+      <div id="legend" class="fishrow"></div>
+      <div id="goal"><svg class="icon"><use href="#i-ticket"/></svg><span>30 分解鎖模擬體驗券</span></div>
+    </div>
+    <span class="sr" aria-live="polite" id="updates"></span>
+  </section>
+  <nav class="tools" aria-label="遊戲控制">
+    <button class="circle" id="sound" aria-label="音效" title="音效" aria-pressed="true"><svg class="icon"><use href="#i-sound"/></svg></button>
+    <button class="circle" id="guide" title="遊戲玩法" aria-label="遊戲玩法"><svg class="icon"><use href="#i-help"/></svg></button>
+    <button class="circle" id="pause" title="暫停" aria-label="暫停" hidden><svg class="icon"><use href="#i-pause"/></svg></button>
+  </nav>
+</main>
+
+<dialog id="popup" aria-labelledby="popTitle">
+  <div class="shell">
+    <button id="close" class="circle" aria-label="關閉"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="ornament"><i></i>政大夜市祭<i></i></div>
+    <h2 id="popTitle"></h2>
+    <div data-pane="help" hidden>
+      <p class="lead">35 秒，3 張紙網，挑戰 30 分！</p>
+      <div class="fishrow" id="species"></div>
+      <ol class="instructions">
+        <li><b>按住下網，放開撈魚</b>拖曳紙網，讓魚身中心進入網圈。也能用方向鍵移動，按住空白鍵下網。</li>
+        <li><b>留意紙網耐久度</b>泡水越久、魚越多，紙網越容易破。看到「太重了」就移動紙網，少撈幾隻。</li>
+        <li><b>一網多魚，額外加分</b>同一網每多撈一隻加 2 分。最後 10 秒，速度最快的黃金魚才會出現。</li>
+      </ol>
+      <p class="note">滿 30 分可解鎖模擬體驗券，無法實際兌換。</p>
+      <button class="action wide" id="understand">知道了</button>
+    </div>
+    <div data-pane="pause" hidden>
+      <p class="lead" id="pauseText"></p>
+      <button class="action wide" id="resume"><svg class="icon"><use href="#i-play"/></svg>繼續遊戲</button>
+      <button class="outline wide" id="learn">查看玩法</button>
+      <button class="plain" id="quit">結束本局，回到首頁</button>
+    </div>
+    <div data-pane="result" hidden>
+      <p id="why"></p>
+      <p id="versus" hidden></p>
+      <div class="bigscore"><strong id="finalScore">0</strong>分</div>
+      <div class="summary"><span>撈到 <b id="caught">0</b> 隻</span><span>一網最多 <b id="most">0</b> 隻</span><span>最高 <b id="best">0</b> 分</span></div>
+      <button class="reward" id="reward"><svg class="icon"><use href="#i-ticket"/></svg><span id="rewardText"></span><span aria-hidden="true">›</span></button>
+      <p class="note" id="unmet"></p>
+      <button id="again" class="action wide"><svg class="icon"><use href="#i-replay"/></svg>再玩一局</button>
+      <div class="pair">
+        <button class="outline" id="exit"><svg class="icon"><use href="#i-home"/></svg>回首頁</button>
+        <button class="outline" id="card"><svg class="icon"><use href="#i-share"/></svg>分享成績</button>
+      </div>
+    </div>
+    <div data-pane="share" hidden>
+      <img alt="本局成績分享卡" id="poster">
+      <div class="pair">
+        <button class="outline" id="download"><svg class="icon"><use href="#i-save"/></svg>下載圖卡</button>
+        <button class="action" id="share"><svg class="icon"><use href="#i-share"/></svg>分享圖卡</button>
+      </div>
+      <button class="outline wide" id="copyLink" hidden>複製挑戰連結</button>
+      <input type="text" id="challengeUrl" aria-label="好友挑戰連結" readonly hidden>
+      <p id="shareStatus" class="note" role="status"></p>
+      <button class="plain back">返回成績</button>
+    </div>
+    <div data-pane="ticket" hidden>
+      <div class="coupon">
+        <span class="smallprint">政大夜市祭　・　遊戲達標獎勵</span>
+        <h3>免費撈金魚一次</h3>
+        <p id="voucherScore"></p>
+        <div class="perforation"></div>
+        <p id="voucherNumber"></p>
+        <strong id="stamp" hidden>已核銷</strong>
+      </div>
+      <p class="note">本券僅供課程展示，無法實際兌換。</p>
+      <p id="ticketInfo" role="status"></p>
+      <button id="redeem" class="action wide">模擬核銷</button>
+      <button class="plain back">返回成績</button>
+    </div>
+  </div>
+</dialog>
+<script src="qrcode.js"></script>
+<script src="engine.js"></script>
+<script src="audio.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
